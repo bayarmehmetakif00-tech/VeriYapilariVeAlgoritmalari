@@ -1,0 +1,78 @@
+VERİ YAPILARI – GRAF ALGORİTMALARI ÇALIŞMA SORULARI
+
+Verilen Grafın Kenar Ağırlıkları:
+A - B : 4
+A - C : 3
+A - D : 7
+B - C : 2
+B - D : 6
+C - D : 5
+
+--------------------------------------------------
+SORU 1 – Prim Algoritması (Başlangıç Düğümü: A)
+--------------------------------------------------
+Prim algoritması, ziyaret edilen düğüm kümesinden dışarıdaki düğümlere giden en düşük maliyetli kenarı seçerek ilerler:
+
+1. Adım:
+   - Ziyaret edilen düğümler: {A}
+   - A'dan çıkan aday kenarlar: (A-C: 3), (A-B: 4), (A-D: 7)
+   - Seçilen kenar: A - C (Maliyet: 3)
+
+2. Adım:
+   - Ziyaret edilen düğümler: {A, C}
+   - Dışarıya giden aday kenarlar: (C-B: 2), (A-B: 4), (C-D: 5), (A-D: 7)
+   - Seçilen kenar: C - B (Maliyet: 2)
+
+3. Adım:
+   - Ziyaret edilen düğümler: {A, C, B}
+   - Dışarıya giden aday kenarlar: (C-D: 5), (B-D: 6), (A-D: 7)
+   - Seçilen kenar: C - D (Maliyet: 5)
+
+Sonuç:
+- Minimum Kapsayan Ağaç (MST) Kenarları: (A-C), (C-B), (C-D)
+- Toplam Maliyet: 3 + 2 + 5 = 10
+
+--------------------------------------------------
+SORU 2 – Kruskal Algoritması
+--------------------------------------------------
+Tüm kenarlar ağırlıklarına göre küçükten büyüğe sıralanır ve çevrim (döngü) oluşturmayan kenarlar ağaca eklenir:
+
+1. B - C (Ağırlık: 2) -> EKLENDİ (B ve C birleşti)
+2. A - C (Ağırlık: 3) -> EKLENDİ (A ağaca dahil oldu: {A, B, C})
+3. A - B (Ağırlık: 4) -> ATLANDI (A-C-B çevrimi oluşturur)
+4. C - D (Ağırlık: 5) -> EKLENDİ (D ağaca dahil oldu, 4 düğüm için 3 kenar tamamlandı)
+5. B - D (Ağırlık: 6) -> ATLANDI (B-C-D çevrimi oluşturur)
+6. A - D (Ağırlık: 7) -> ATLANDI (A-C-D çevrimi oluşturur)
+
+Sonuç:
+- Seçilen Kenarlar: (B-C), (A-C), (C-D)
+- Çevrim Oluşturan Kenarlar: (A-B), (B-D), (A-D)
+- Toplam Maliyet: 2 + 3 + 5 = 10
+--------------------------------------------------
+SORU 3 – Dijkstra Algoritması (Başlangıç Düğümü: A)
+--------------------------------------------------
+
+   | A | B | C | D |
+--------------------
+ A | 0 | 4 | 3 | 7 |
+--------------------
+ B | 0 | 4 | 3 | 7 |
+--------------------
+ C | 0 | 4 | 3 | 7 |
+--------------------
+ D | 0 | 4 | 3 | 7 |
+
+
+En Kısa Yollar ve Mesafeler (A Düğümünden):
+- A -> B : A - B yolu (Mesafe: 4)
+- A -> C : A - C yolu (Mesafe: 3)
+- A -> D : A - D yolu (Mesafe: 7)
+
+
+Prim ve Kruskal Sonuçlarıyla Karşılaştırma:
+- Prim ve Kruskal algoritmaları (Minimum Kapsayan Ağaç), başlangıç düğümünden bağımsız olarak tüm düğümleri toplamda en az maliyetle (10 birim) birbirine bağlamayı amaçlar. Bu nedenle D düğümüne C üzerinden (A - C - D, toplam 8 birim) ulaşmıştır.
+- Dijkstra algoritması ise ağacın toplam maliyetini değil, başlangıç düğümü A'dan diğer her bir düğüme ayrı ayrı en kısa mesafeden ulaşmayı hedefler. Bu yüzden D düğümüne giderken maliyeti 8 olan A - C - D yolu yerine doğrudan maliyeti 7 olan A - D kenarını seçmiştir. Sonuç olarak Dijkstra'nın oluşturduğu en kısa yol ağacının toplam kenar ağırlığı 4 + 3 + 7 = 14 iken, Prim ve Kruskal ağaçlarının toplam ağırlığı 10'dur.
+
+
+
+
